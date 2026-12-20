@@ -179,6 +179,55 @@
     }
   }
 
+  function parseLocalIsoDate(dateStr) {
+    if (typeof dateStr !== 'string') return null;
+    var match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr.trim());
+    if (!match) return null;
+    var y = Number(match[1]);
+    var m = Number(match[2]);
+    var d = Number(match[3]);
+    var parsed = new Date(y, m - 1, d);
+    if (parsed.getFullYear() !== y || parsed.getMonth() !== m - 1 || parsed.getDate() !== d) {
+      return null;
+    }
+    return parsed;
+  }
+
+  function validateEventInquiry(data, nowDate) {
+    var errors = {};
+    var todayRef = nowDate
+      ? new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate())
+      : (function () {
+          var n = new Date();
+          return new Date(n.getFullYear(), n.getMonth(), n.getDate());
+        })();
+
+    if (!data.name || !String(data.name).trim()) {
+      errors.name = 'Enter your name.';
+    }
+    if (!isValidEmail(String(data.email || ''))) {
+      errors.email = 'Enter a valid email address.';
+    }
+    var parsedDate = parseLocalIsoDate(String(data.date || ''));
+    if (!parsedDate) {
+      errors.date = 'Choose a preferred date.';
+    } else if (parsedDate.getTime() < todayRef.getTime()) {
+      errors.date = 'Choose today or a future date.';
+    }
+    var guestsRaw = String(data.guests || '').trim();
+    var guestsNum = Number(guestsRaw);
+    if (!guestsRaw || Number.isNaN(guestsNum) || !Number.isInteger(guestsNum) || guestsNum < 8 || guestsNum > 24) {
+      errors.guests = 'Enter a whole number between 8 and 24 guests.';
+    }
+    if (!data.details || !String(data.details).trim()) {
+      errors.details = 'Share a brief note about your event.';
+    }
+    return {
+      valid: Object.keys(errors).length === 0,
+      errors: errors,
+    };
+  }
+
   function initInquiryForm(formSelector, statusSelector) {
     var form = document.querySelector(formSelector);
     var statusEl = document.querySelector(statusSelector);
@@ -194,57 +243,63 @@
     }
 
     form.querySelectorAll('input, select, textarea').forEach(function (field) {
-      field.addEventListener('input', function () {
+      function clearErr() {
         var err = form.querySelector('[data-error-for="' + field.id + '"]');
         setFieldError(field, err, '');
-      });
+      }
+      field.addEventListener('input', clearErr);
+      field.addEventListener('change', clearErr);
     });
 
     form.addEventListener('submit', function (event) {
       event.preventDefault();
+      var nameField = form.querySelector('#event-name');
+      var emailField = form.querySelector('#event-email');
+      var dateField = form.querySelector('#event-date');
+      var guestsField = form.querySelector('#event-guests');
+      var detailsField = form.querySelector('#event-details');
+
+      var result = validateEventInquiry({
+        name: nameField ? nameField.value : '',
+        email: emailField ? emailField.value : '',
+        date: dateField ? dateField.value : '',
+        guests: guestsField ? guestsField.value : '',
+        details: detailsField ? detailsField.value : '',
+      });
+
+      var mapping = [
+        { key: 'name', field: nameField },
+        { key: 'email', field: emailField },
+        { key: 'date', field: dateField },
+        { key: 'guests', field: guestsField },
+        { key: 'details', field: detailsField },
+      ];
+
       var firstInvalid = null;
-
-      var requiredFields = form.querySelectorAll('[data-required="true"]');
-      requiredFields.forEach(function (field) {
-        var err = form.querySelector('[data-error-for="' + field.id + '"]');
-        var val = (field.value || '').trim();
-        var msg = '';
-
-        if (!val) {
-          msg = field.getAttribute('data-error-empty') || 'This field is required.';
-        } else if (field.type === 'email' && !isValidEmail(val)) {
-          msg = 'Enter a valid email address.';
-        } else if (field.type === 'tel' && !isValidPhone(val)) {
-          msg = 'Enter a valid phone number.';
-        } else if (field.type === 'number') {
-          var num = Number(val);
-          var min = Number(field.min || 1);
-          var max = Number(field.max || 999);
-          if (Number.isNaN(num) || num < min || num > max) {
-            msg = 'Enter a group size between ' + min + ' and ' + max + ' guests.';
-          }
-        }
-
-        setFieldError(field, err, msg);
+      mapping.forEach(function (item) {
+        if (!item.field) return;
+        var err = form.querySelector('[data-error-for="' + item.field.id + '"]');
+        var msg = result.errors[item.key] || '';
+        setFieldError(item.field, err, msg);
         if (msg && !firstInvalid) {
-          firstInvalid = field;
+          firstInvalid = item.field;
         }
       });
 
-      if (firstInvalid) {
+      if (!result.valid) {
         statusEl.hidden = true;
-        firstInvalid.focus();
+        if (firstInvalid) firstInvalid.focus();
         return;
       }
 
-      var nameVal = (form.querySelector('#event-name') || {}).value || 'there';
-      var guestsVal = (form.querySelector('#event-guests') || {}).value || '';
+      var nameVal = nameField ? nameField.value.trim() : 'there';
+      var guestsVal = guestsField ? guestsField.value.trim() : '';
       var guestPhrase = guestsVal ? ' for ' + guestsVal + ' guests' : '';
 
       statusEl.className = 'form-status is-success';
       statusEl.textContent =
         'Demo confirmation: Inquiry received from ' +
-        nameVal.trim() +
+        nameVal +
         guestPhrase +
         '. Our private dining manager typically replies within one business day.';
       statusEl.hidden = false;
@@ -265,6 +320,7 @@
     isValidEmail: isValidEmail,
     isValidPhone: isValidPhone,
     setFieldError: setFieldError,
+    validateEventInquiry: validateEventInquiry,
     initInquiryForm: initInquiryForm,
   };
 

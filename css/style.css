@@ -17,8 +17,8 @@
   --accent-ink: #17110D;
 
   /* Semantic Helpers */
-  --status-error: #C95B48;
-  --status-error-bg: rgba(201, 91, 72, 0.12);
+  --status-error: #E07662;
+  --status-error-bg: rgba(224, 118, 98, 0.12);
   --status-success: #739A74;
   --status-success-bg: rgba(115, 154, 116, 0.12);
   --amber-glow: rgba(200, 130, 66, 0.22);
@@ -2311,6 +2311,20 @@ blockquote {
 
   .private-specs {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .btn-block {
+    white-space: normal;
+    text-align: center;
+    padding-inline: var(--space-200);
+  }
+
+  .reserve-panel,
+  .summary-card,
+  .form-card {
+    padding: var(--space-200);
   }
 }
 

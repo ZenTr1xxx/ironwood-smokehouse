@@ -152,6 +152,14 @@
     };
   }
 
+  function prefersReducedMotion() {
+    return (
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    );
+  }
+
   function initReserveFlow() {
     var formStep1 = document.getElementById('reserve-step-1-form');
     if (!formStep1) return;
@@ -159,6 +167,12 @@
     var panel1 = document.getElementById('reserve-panel-1');
     var panel2 = document.getElementById('reserve-panel-2');
     var panel3 = document.getElementById('reserve-panel-3');
+    var stepHeadings = {
+      1: document.getElementById('step-heading-1'),
+      2: document.getElementById('step-heading-2'),
+      3: document.getElementById('step-heading-3'),
+    };
+    var confirmTimer = null;
 
     var dateInput = document.getElementById('res-date');
     var nameInput = document.getElementById('res-name');
@@ -374,6 +388,17 @@
       state.requests = requestsInput.value;
     });
 
+    function transitionToStep(panel, stepNum) {
+      panel.scrollIntoView({
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+        block: 'start',
+      });
+      var heading = stepHeadings[stepNum];
+      if (heading) {
+        heading.focus({ preventScroll: true });
+      }
+    }
+
     formStep1.addEventListener('submit', function (event) {
       event.preventDefault();
       state.date = dateInput.value;
@@ -388,6 +413,11 @@
       });
 
       if (!check.valid) {
+        if (check.errors.guests && privateCallout) {
+          var privateLink = privateCallout.querySelector('a');
+          if (privateLink) privateLink.focus();
+          return;
+        }
         var firstKey = Object.keys(check.errors)[0];
         var target = document.getElementById('res-' + firstKey);
         if (target) target.focus();
@@ -397,22 +427,33 @@
       cardholderInput.value = state.name;
       state.step = 2;
       renderUI();
-      panel2.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      transitionToStep(panel2, 2);
     });
 
     backToStep1Btn.addEventListener('click', function () {
+      if (confirmTimer !== null) {
+        window.clearTimeout(confirmTimer);
+        confirmTimer = null;
+      }
+      confirmDepositBtn.disabled = false;
+      confirmDepositBtn.removeAttribute('aria-busy');
+      backToStep1Btn.disabled = false;
       state.step = 1;
       renderUI();
-      panel1.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      transitionToStep(panel1, 1);
     });
 
     formStep2.addEventListener('submit', function (event) {
       event.preventDefault();
+      if (confirmTimer !== null) return;
       var deposit = calculateDeposit(state.guests);
       confirmDepositBtn.disabled = true;
+      confirmDepositBtn.setAttribute('aria-busy', 'true');
+      backToStep1Btn.disabled = true;
       confirmDepositBtn.textContent = 'Confirming demo deposit…';
 
-      window.setTimeout(function () {
+      confirmTimer = window.setTimeout(function () {
+        confirmTimer = null;
         var code = generateBookingCode();
         confirmCodeEl.textContent = code;
         confirmNameEl.textContent = state.name;
@@ -427,13 +468,22 @@
           ' deposit will be deducted directly from your final restaurant bill. Free cancellation is available up to 48 hours before your reservation.';
 
         confirmDepositBtn.disabled = false;
+        confirmDepositBtn.removeAttribute('aria-busy');
+        backToStep1Btn.disabled = false;
         state.step = 3;
         renderUI();
-        panel3.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        transitionToStep(panel3, 3);
       }, 450);
     });
 
     bookAnotherBtn.addEventListener('click', function () {
+      if (confirmTimer !== null) {
+        window.clearTimeout(confirmTimer);
+        confirmTimer = null;
+      }
+      confirmDepositBtn.disabled = false;
+      confirmDepositBtn.removeAttribute('aria-busy');
+      backToStep1Btn.disabled = false;
       state = {
         step: 1,
         date: getDefaultOpenDate(new Date()),
@@ -452,7 +502,7 @@
         setFieldErr(key, '');
       });
       renderUI();
-      panel1.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      transitionToStep(panel1, 1);
     });
 
     renderUI();
