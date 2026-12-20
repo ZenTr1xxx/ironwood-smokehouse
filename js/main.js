@@ -38,11 +38,16 @@
     var drawer = document.querySelector('.mobile-drawer');
     if (!toggle || !drawer) return;
 
+    var mainLandmark = document.querySelector('main');
+    var footerLandmark = document.querySelector('footer');
+
     function setOpen(open) {
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       drawer.classList.toggle('is-open', open);
       drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
       document.body.classList.toggle('nav-open', open);
+      if (mainLandmark) mainLandmark.inert = open;
+      if (footerLandmark) footerLandmark.inert = open;
     }
 
     setOpen(false);
@@ -228,9 +233,9 @@
     };
   }
 
-  function initInquiryForm(formSelector, statusSelector) {
-    var form = document.querySelector(formSelector);
-    var statusEl = document.querySelector(statusSelector);
+  function initEventInquiryForm() {
+    var form = document.querySelector('#event-inquiry-form');
+    var statusEl = document.querySelector('#event-inquiry-status');
     if (!form || !statusEl) return;
 
     var dateInput = form.querySelector('input[type="date"]');
@@ -312,7 +317,7 @@
       initNavigation();
       initSmoothScroll();
       initTaglineReveal();
-      initInquiryForm('#event-inquiry-form', '#event-inquiry-status');
+      initEventInquiryForm();
     });
   }
 
@@ -321,7 +326,7 @@
     isValidPhone: isValidPhone,
     setFieldError: setFieldError,
     validateEventInquiry: validateEventInquiry,
-    initInquiryForm: initInquiryForm,
+    initEventInquiryForm: initEventInquiryForm,
   };
 
   if (typeof module !== 'undefined' && module.exports) {

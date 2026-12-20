@@ -63,7 +63,7 @@
     <section class="page-header ambient-ember">
       <div class="container">
         <h1 class="heading-1">Events &amp; Music</h1>
-        <p class="body-lead">Low volume live sets from local Fort Worth musicians four nights a week, plus long oak tables set aside for birthdays, team dinners, and guided bourbon tastings.</p>
+        <p class="body-lead">Low-volume live sets from local Fort Worth musicians four nights a week, plus long oak tables set aside for birthdays, team dinners, and guided bourbon tastings.</p>
       </div>
     </section>
 
@@ -102,7 +102,7 @@
             <h3 class="schedule-day">Saturday</h3>
             <div class="schedule-act">
               <span class="title-2">Red River Slim Quartet</span>
-              <span class="body-sm">Dim lit country blues, warm pedal steel, and unhurried rhythms built for late ribs and neat rye.</span>
+              <span class="body-sm">Dim-lit country blues, warm pedal steel, and unhurried rhythms built for late ribs and neat rye.</span>
             </div>
             <span class="schedule-time tabular">8:30 PM – 11:30 PM</span>
             <span class="schedule-genre">Country Blues</span>
@@ -126,23 +126,23 @@
         <div class="private-copy-stack">
           <h2 class="heading-2">Private Dining &amp; Group Tables</h2>
           <p class="body-lead">Our back timber table seats groups of 8 to 24 guests for milestone birthdays, client dinners, rehearsal evenings, and private bourbon tastings.</p>
-          <p class="body-text">Instead of fixed banquet menus, our pitmaster carves whole smoked briskets, dino ribs, and cast iron sides family style while our bar director pairs pours to your group.</p>
+          <p class="body-text">Instead of fixed banquet menus, our pitmaster carves whole smoked briskets, dino ribs, and cast-iron sides family-style while our bar director pairs pours to your group.</p>
 
           <div class="private-specs">
             <div class="spec-tile">
               <span class="spec-tile-value tabular">8–24</span>
               <span class="title-3">Seated Guests</span>
-              <span class="body-sm">Single long walnut table or semi private alcove.</span>
+              <span class="body-sm">Single long walnut table or semi-private alcove.</span>
             </div>
             <div class="spec-tile">
-              <span class="spec-tile-value">Family Style</span>
+              <span class="spec-tile-value">Family-Style</span>
               <span class="title-3">Smokehouse Boards</span>
               <span class="body-sm">Whole briskets, ribs, sausages, and scratch sides.</span>
             </div>
             <div class="spec-tile">
               <span class="spec-tile-value">Guided</span>
               <span class="title-3">Bourbon Tastings</span>
-              <span class="body-sm">Optional three pour Texas whiskey flight with Elena.</span>
+              <span class="body-sm">Optional three-pour Texas whiskey flight with Elena.</span>
             </div>
             <div class="spec-tile">
               <span class="spec-tile-value tabular">$0 Fee</span>
@@ -162,32 +162,32 @@
             <div class="form-grid">
               <div class="field field-full">
                 <label for="event-name">Your Name</label>
-                <input class="input" type="text" id="event-name" name="name" autocomplete="name" placeholder="Morgan Reeves" data-required="true" data-error-empty="Enter your name.">
-                <p class="field-error" data-error-for="event-name" role="alert"></p>
+                <input class="input" type="text" id="event-name" name="name" autocomplete="name" aria-describedby="err-event-name" placeholder="Morgan Reeves" data-required="true" data-error-empty="Enter your name.">
+                <p class="field-error" id="err-event-name" data-error-for="event-name" role="alert"></p>
               </div>
 
               <div class="field field-full">
                 <label for="event-email">Email Address</label>
-                <input class="input" type="email" id="event-email" name="email" autocomplete="email" spellcheck="false" placeholder="morgan@example.com" data-required="true" data-error-empty="Enter your email address.">
-                <p class="field-error" data-error-for="event-email" role="alert"></p>
+                <input class="input" type="email" id="event-email" name="email" autocomplete="email" spellcheck="false" aria-describedby="err-event-email" placeholder="morgan@example.com" data-required="true" data-error-empty="Enter your email address.">
+                <p class="field-error" id="err-event-email" data-error-for="event-email" role="alert"></p>
               </div>
 
               <div class="field">
                 <label for="event-date">Preferred Date</label>
-                <input class="input tabular" type="date" id="event-date" name="date" data-required="true" data-error-empty="Choose a preferred date.">
-                <p class="field-error" data-error-for="event-date" role="alert"></p>
+                <input class="input tabular" type="date" id="event-date" name="date" aria-describedby="err-event-date" data-required="true" data-error-empty="Choose a preferred date.">
+                <p class="field-error" id="err-event-date" data-error-for="event-date" role="alert"></p>
               </div>
 
               <div class="field">
                 <label for="event-guests">Group Size (8–24)</label>
-                <input class="input tabular" type="number" id="event-guests" name="guests" min="8" max="24" placeholder="14" data-required="true" data-error-empty="Enter your estimated guest count.">
-                <p class="field-error" data-error-for="event-guests" role="alert"></p>
+                <input class="input tabular" type="number" id="event-guests" name="guests" min="8" max="24" aria-describedby="err-event-guests" placeholder="14" data-required="true" data-error-empty="Enter your estimated guest count.">
+                <p class="field-error" id="err-event-guests" data-error-for="event-guests" role="alert"></p>
               </div>
 
               <div class="field field-full">
                 <label for="event-details">Event Details</label>
-                <textarea class="textarea" id="event-details" name="details" placeholder="Occasion, preferred seating time, dietary needs, or interest in a guided bourbon flight" data-required="true" data-error-empty="Share a brief note about your event."></textarea>
-                <p class="field-error" data-error-for="event-details" role="alert"></p>
+                <textarea class="textarea" id="event-details" name="details" aria-describedby="err-event-details" placeholder="Occasion, preferred seating time, dietary needs, or interest in a guided bourbon flight" data-required="true" data-error-empty="Share a brief note about your event."></textarea>
+                <p class="field-error" id="err-event-details" data-error-for="event-details" role="alert"></p>
               </div>
 
               <div class="field field-full">

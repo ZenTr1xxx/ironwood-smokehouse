@@ -184,6 +184,7 @@
     var zoneButtons = Array.prototype.slice.call(document.querySelectorAll('.zone-card'));
     var decBtn = document.getElementById('guests-dec');
     var incBtn = document.getElementById('guests-inc');
+    var stepperEl = document.querySelector('.stepper');
     var guestsDisplay = document.getElementById('guests-value');
     var privateToggle = document.getElementById('private-group-toggle');
     var privateCallout = document.getElementById('private-group-callout');
@@ -277,7 +278,10 @@
     function renderUI() {
       var deposit = calculateDeposit(state.guests);
 
-      guestsDisplay.textContent = deposit.guests + (deposit.guests === 1 ? ' Guest' : ' Guests');
+      guestsDisplay.textContent = state.isPrivateGroup
+        ? '8+ Guests'
+        : deposit.guests + (deposit.guests === 1 ? ' Guest' : ' Guests');
+      if (stepperEl) stepperEl.classList.toggle('is-muted', state.isPrivateGroup);
       decBtn.disabled = !state.isPrivateGroup && deposit.guests <= MIN_GUESTS;
       incBtn.disabled = !state.isPrivateGroup && deposit.guests >= MAX_GUESTS;
 
@@ -321,7 +325,14 @@
 
     dateInput.addEventListener('change', function () {
       state.date = dateInput.value;
-      if (isMondayDate(state.date)) {
+      var parsed = parseLocalDate(state.date);
+      var todayStart = new Date();
+      todayStart = new Date(todayStart.getFullYear(), todayStart.getMonth(), todayStart.getDate());
+      if (!parsed) {
+        setFieldErr('date', 'Choose a reservation date.');
+      } else if (parsed.getTime() < todayStart.getTime()) {
+        setFieldErr('date', 'Choose today or a future date.');
+      } else if (isMondayDate(state.date)) {
         setFieldErr('date', 'Ironwood is closed on Mondays. Please select Tuesday–Sunday.');
       } else {
         setFieldErr('date', '');

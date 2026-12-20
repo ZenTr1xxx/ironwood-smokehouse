@@ -54,7 +54,7 @@
       </div>
     </nav>
     <div class="mobile-drawer-footer">
-      <a class="btn btn-primary btn-block" href="reserve.html">Reserve a Table</a>
+      <a class="btn btn-primary btn-block" href="reserve.html" aria-current="page">Reserve a Table</a>
       <p class="body-sm">214 E Exchange Ave, Fort Worth, TX · Open Tue–Sun</p>
     </div>
   </div>
@@ -94,12 +94,12 @@
                   <div class="form-grid">
                     <div class="field field-full">
                       <label for="res-date">Reservation Date</label>
-                      <input class="input tabular" type="date" id="res-date" name="date" required>
-                      <p class="field-error" data-error-for="res-date" role="alert"></p>
+                      <input class="input tabular" type="date" id="res-date" name="date" aria-describedby="err-res-date" required>
+                      <p class="field-error" id="err-res-date" data-error-for="res-date" role="alert"></p>
                     </div>
 
                     <div class="field field-full">
-                      <label id="slot-group-label">Time Slot</label>
+                      <span class="field-label" id="slot-group-label">Time Slot</span>
                       <div class="slot-grid" role="group" aria-labelledby="slot-group-label">
                         <button class="slot-btn tabular" type="button" data-slot="5:30 PM" aria-pressed="false">5:30 PM</button>
                         <button class="slot-btn tabular" type="button" data-slot="6:30 PM" aria-pressed="false">6:30 PM</button>
@@ -141,7 +141,7 @@
                     </button>
                     <button class="zone-card" type="button" data-zone="Bar Counter" aria-pressed="false">
                       <span class="zone-card-title">Bar Counter</span>
-                      <span class="body-sm">Bourbon shelves and open fire hearth view</span>
+                      <span class="body-sm">Bourbon shelves and open-fire hearth view</span>
                     </button>
                     <button class="zone-card" type="button" data-zone="Booth Seating" aria-pressed="false">
                       <span class="zone-card-title">Booth Seating</span>
@@ -155,20 +155,20 @@
                   <div class="form-grid">
                     <div class="field field-full">
                       <label for="res-name">Full Name</label>
-                      <input class="input" type="text" id="res-name" name="name" autocomplete="name" placeholder="Jordan Caldwell" required>
-                      <p class="field-error" data-error-for="res-name" role="alert"></p>
+                      <input class="input" type="text" id="res-name" name="name" autocomplete="name" aria-describedby="err-res-name" placeholder="Jordan Caldwell" required>
+                      <p class="field-error" id="err-res-name" data-error-for="res-name" role="alert"></p>
                     </div>
 
                     <div class="field">
                       <label for="res-email">Email Address</label>
-                      <input class="input" type="email" id="res-email" name="email" autocomplete="email" spellcheck="false" placeholder="jordan@example.com" required>
-                      <p class="field-error" data-error-for="res-email" role="alert"></p>
+                      <input class="input" type="email" id="res-email" name="email" autocomplete="email" spellcheck="false" aria-describedby="err-res-email" placeholder="jordan@example.com" required>
+                      <p class="field-error" id="err-res-email" data-error-for="res-email" role="alert"></p>
                     </div>
 
                     <div class="field">
                       <label for="res-phone">Phone Number</label>
-                      <input class="input tabular" type="tel" id="res-phone" name="phone" autocomplete="tel" placeholder="(817) 555-0194" required>
-                      <p class="field-error" data-error-for="res-phone" role="alert"></p>
+                      <input class="input tabular" type="tel" id="res-phone" name="phone" autocomplete="tel" aria-describedby="err-res-phone" placeholder="(817) 555-0194" required>
+                      <p class="field-error" id="err-res-phone" data-error-for="res-phone" role="alert"></p>
                     </div>
 
                     <div class="field field-full">

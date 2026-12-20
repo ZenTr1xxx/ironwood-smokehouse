@@ -94,9 +94,13 @@
         }
 
         if (nameInput) {
-          window.setTimeout(function () {
+          if (prefersReducedMotion()) {
             nameInput.focus({ preventScroll: true });
-          }, 300);
+          } else {
+            window.setTimeout(function () {
+              nameInput.focus({ preventScroll: true });
+            }, 300);
+          }
         }
       });
     });
