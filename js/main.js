@@ -36,43 +36,68 @@
 
     var toggle = document.querySelector('.nav-toggle');
     var drawer = document.querySelector('.mobile-drawer');
+    var backdrop = document.querySelector('.mobile-drawer-backdrop');
+    var closeBtn = document.querySelector('.drawer-close');
     if (!toggle || !drawer) return;
 
+    var headerLandmark = document.querySelector('.site-header');
     var mainLandmark = document.querySelector('main');
     var footerLandmark = document.querySelector('footer');
 
-    function setOpen(open) {
+    function setOpen(open, restoreFocus) {
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       drawer.classList.toggle('is-open', open);
       drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+      if (backdrop) {
+        backdrop.classList.toggle('is-open', open);
+        backdrop.setAttribute('aria-hidden', open ? 'false' : 'true');
+      }
       document.body.classList.toggle('nav-open', open);
+      if (headerLandmark) headerLandmark.inert = open;
       if (mainLandmark) mainLandmark.inert = open;
       if (footerLandmark) footerLandmark.inert = open;
+
+      if (open && closeBtn) {
+        closeBtn.focus({ preventScroll: true });
+      } else if (!open && restoreFocus) {
+        toggle.focus({ preventScroll: true });
+      }
     }
 
-    setOpen(false);
+    setOpen(false, false);
 
     toggle.addEventListener('click', function () {
       var isOpen = toggle.getAttribute('aria-expanded') === 'true';
-      setOpen(!isOpen);
+      setOpen(!isOpen, isOpen);
     });
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function () {
+        setOpen(false, true);
+      });
+    }
+
+    if (backdrop) {
+      backdrop.addEventListener('click', function () {
+        setOpen(false, true);
+      });
+    }
 
     drawer.querySelectorAll('a').forEach(function (link) {
       link.addEventListener('click', function () {
-        setOpen(false);
+        setOpen(false, false);
       });
     });
 
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
-        setOpen(false);
-        toggle.focus();
+        setOpen(false, true);
       }
     });
 
     window.addEventListener('resize', function () {
       if (window.innerWidth > 900 && toggle.getAttribute('aria-expanded') === 'true') {
-        setOpen(false);
+        setOpen(false, false);
       }
     });
   }
