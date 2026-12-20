@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reserve a Table · Ironwood Smokehouse</title>
+  <meta name="description" content="Reserve your table at Ironwood Smokehouse in Fort Worth Stockyards. $20 per guest deposit deducted directly from your final bill, with 48 hour free cancellation.">
+  <meta property="og:title" content="Reserve a Table · Ironwood Smokehouse">
+  <meta property="og:description" content="Choose your date, seating area, and party size. $20 per guest deposit deducted directly from your restaurant bill.">
+  <meta property="og:image" content="images/atmosphere-dining.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:opsz,SOFT,wght@9..144,45,400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-mark" href="index.html">IRONWOOD</a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="menu.html">Menu</a></li>
+          <li><a class="nav-link" href="about.html">About</a></li>
+          <li><a class="nav-link" href="events.html">Events</a></li>
+          <li><a class="nav-link" href="careers.html">Careers</a></li>
+          <li><a class="nav-link" href="#visit-us">Visit Us</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm btn-header-reserve" href="reserve.html" aria-current="page">Reserve a Table</a>
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <span class="nav-toggle-line" aria-hidden="true"></span>
+          <span class="nav-toggle-line" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <nav aria-label="Mobile navigation">
+      <div class="mobile-drawer-links">
+        <a class="mobile-drawer-link" href="menu.html">Menu</a>
+        <a class="mobile-drawer-link" href="about.html">About</a>
+        <a class="mobile-drawer-link" href="events.html">Events</a>
+        <a class="mobile-drawer-link" href="careers.html">Careers</a>
+        <a class="mobile-drawer-link" href="#visit-us">Visit Us</a>
+      </div>
+    </nav>
+    <div class="mobile-drawer-footer">
+      <a class="btn btn-primary btn-block" href="reserve.html">Reserve a Table</a>
+      <p class="body-sm">214 E Exchange Ave, Fort Worth, TX · Open Tue–Sun</p>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <section class="page-header ambient-ember">
+      <div class="container">
+        <h1 class="heading-1">Reserve a Table</h1>
+        <p class="body-lead">Open Tuesday through Sunday in the Fort Worth Stockyards. Choose your seating area below and hold your table with a $20 per guest deposit deducted in full from your final bill.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <ol class="reserve-stepper-bar" aria-label="Reservation progress">
+          <li class="reserve-step-pill is-active" id="step-pill-1" aria-current="step">
+            <span class="reserve-step-index tabular">1</span>
+            <span>Table Details</span>
+          </li>
+          <li class="reserve-step-pill" id="step-pill-2">
+            <span class="reserve-step-index tabular">2</span>
+            <span>Demo Deposit</span>
+          </li>
+          <li class="reserve-step-pill" id="step-pill-3">
+            <span class="reserve-step-index tabular">3</span>
+            <span>Confirmed</span>
+          </li>
+        </ol>
+
+        <div class="reserve-layout">
+          <div>
+            <!-- STEP 1: Reservation Details -->
+            <div class="reserve-panel" id="reserve-panel-1">
+              <form id="reserve-step-1-form" novalidate>
+                <div class="reserve-block">
+                  <h2 class="reserve-block-title">Date &amp; Evening Seating</h2>
+                  <div class="form-grid">
+                    <div class="field field-full">
+                      <label for="res-date">Reservation Date</label>
+                      <input class="input tabular" type="date" id="res-date" name="date" required>
+                      <p class="field-error" data-error-for="res-date" role="alert"></p>
+                    </div>
+
+                    <div class="field field-full">
+                      <label id="slot-group-label">Time Slot</label>
+                      <div class="slot-grid" role="group" aria-labelledby="slot-group-label">
+                        <button class="slot-btn tabular" type="button" data-slot="5:30 PM" aria-pressed="false">5:30 PM</button>
+                        <button class="slot-btn tabular" type="button" data-slot="6:30 PM" aria-pressed="false">6:30 PM</button>
+                        <button class="slot-btn tabular" type="button" data-slot="7:30 PM" aria-pressed="true">7:30 PM</button>
+                        <button class="slot-btn tabular" type="button" data-slot="8:30 PM" aria-pressed="false">8:30 PM</button>
+                        <button class="slot-btn tabular" type="button" data-slot="9:30 PM" aria-pressed="false">9:30 PM</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="reserve-block">
+                  <h2 class="reserve-block-title">Party Size</h2>
+                  <div class="party-controls">
+                    <div class="stepper" role="group" aria-label="Number of guests">
+                      <button class="stepper-btn" type="button" id="guests-dec" aria-label="Decrease guests">−</button>
+                      <span class="stepper-value tabular" id="guests-value" aria-live="polite">2 Guests</span>
+                      <button class="stepper-btn" type="button" id="guests-inc" aria-label="Increase guests">+</button>
+                    </div>
+                    <button class="private-toggle" type="button" id="private-group-toggle" aria-pressed="false">Private Group (8+)</button>
+                  </div>
+
+                  <div class="private-callout" id="private-group-callout" hidden>
+                    <p class="title-3">Hosting 8 to 24 guests?</p>
+                    <p class="body-sm">Large tables and private bourbon dinners are tailored directly with our events manager so the pit crew can set whole boards aside for your group.</p>
+                    <div class="private-callout-actions">
+                      <a class="btn btn-primary btn-sm" href="events.html#private-dining">Go to Private Dining</a>
+                      <button class="btn btn-ghost btn-sm" type="button" id="private-group-return">Back to 1–8 Guests</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="reserve-block">
+                  <h2 class="reserve-block-title" id="zone-group-label">Seating Area</h2>
+                  <div class="zone-grid" role="group" aria-labelledby="zone-group-label">
+                    <button class="zone-card is-selected" type="button" data-zone="Main Dining Room" aria-pressed="true">
+                      <span class="zone-card-title">Main Dining Room</span>
+                      <span class="body-sm">Solid oak tables in the heart of the room</span>
+                    </button>
+                    <button class="zone-card" type="button" data-zone="Bar Counter" aria-pressed="false">
+                      <span class="zone-card-title">Bar Counter</span>
+                      <span class="body-sm">Bourbon shelves and open fire hearth view</span>
+                    </button>
+                    <button class="zone-card" type="button" data-zone="Booth Seating" aria-pressed="false">
+                      <span class="zone-card-title">Booth Seating</span>
+                      <span class="body-sm">Dim leather booths for unhurried conversation</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="reserve-block">
+                  <h2 class="reserve-block-title">Guest Details</h2>
+                  <div class="form-grid">
+                    <div class="field field-full">
+                      <label for="res-name">Full Name</label>
+                      <input class="input" type="text" id="res-name" name="name" autocomplete="name" placeholder="Jordan Caldwell" required>
+                      <p class="field-error" data-error-for="res-name" role="alert"></p>
+                    </div>
+
+                    <div class="field">
+                      <label for="res-email">Email Address</label>
+                      <input class="input" type="email" id="res-email" name="email" autocomplete="email" placeholder="jordan@example.com" required>
+                      <p class="field-error" data-error-for="res-email" role="alert"></p>
+                    </div>
+
+                    <div class="field">
+                      <label for="res-phone">Phone Number</label>
+                      <input class="input tabular" type="tel" id="res-phone" name="phone" autocomplete="tel" placeholder="(817) 555-0194" required>
+                      <p class="field-error" data-error-for="res-phone" role="alert"></p>
+                    </div>
+
+                    <div class="field field-full">
+                      <label for="res-requests">Special Requests <span class="field-optional">(optional)</span></label>
+                      <textarea class="textarea" id="res-requests" name="requests" placeholder="Anniversary table, allergies, or preferred bourbon flight"></textarea>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="step1-submit-wrap">
+                  <button class="btn btn-primary btn-block tabular" type="submit" id="step1-submit-btn">Continue to Deposit ($40.00)</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- STEP 2: Demo Checkout -->
+            <div class="reserve-panel" id="reserve-panel-2" hidden>
+              <div class="demo-banner" role="status">
+                <span>DEMO MODE — No real payment is charged</span>
+                <span class="caption">Portfolio preview</span>
+              </div>
+
+              <form id="reserve-step-2-form" novalidate>
+                <div class="reserve-block">
+                  <h2 class="reserve-block-title">Demo Deposit Authorization</h2>
+                  <p class="body-sm" style="margin-bottom: 16px;">Test card pre-filled for demo — no real payment details accepted.</p>
+
+                  <div class="form-grid">
+                    <div class="field field-full">
+                      <label for="demo-cardholder">Cardholder Name</label>
+                      <input class="input" type="text" id="demo-cardholder" value="Jordan Caldwell" readonly>
+                    </div>
+
+                    <div class="field field-full">
+                      <label for="demo-card-number">Card Number</label>
+                      <input class="input tabular" type="text" id="demo-card-number" value="4242 •••• •••• 4242" readonly>
+                    </div>
+
+                    <div class="field">
+                      <label for="demo-card-exp">Expiration</label>
+                      <input class="input tabular" type="text" id="demo-card-exp" value="08/28" readonly>
+                    </div>
+
+                    <div class="field">
+                      <label for="demo-card-cvc">CVC / ZIP</label>
+                      <input class="input tabular" type="text" id="demo-card-cvc" value="424 · 76164" readonly>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="step2-actions">
+                  <button class="btn btn-secondary" type="button" id="back-to-step1">Edit Details</button>
+                  <button class="btn btn-primary tabular" type="submit" id="confirm-deposit-btn">Confirm Deposit ($40.00)</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- STEP 3: Confirmation Screen -->
+            <div class="reserve-panel" id="reserve-panel-3" hidden>
+              <div class="confirm-card" aria-live="polite">
+                <span class="confirm-badge">Reservation Confirmed</span>
+                <div>
+                  <h2 class="heading-3">Your table is reserved</h2>
+                  <p class="body-text" style="margin-top: 8px;">We look forward to hosting you in the Stockyards. Keep your confirmation code handy when you check in with the host.</p>
+                </div>
+
+                <div class="confirm-code-box">
+                  <div>
+                    <p class="caption">Confirmation Code</p>
+                    <p class="confirm-code tabular" id="confirm-code">#IW-4821</p>
+                  </div>
+                  <p class="body-sm">Demo booking · No real charge</p>
+                </div>
+
+                <dl class="confirm-details">
+                  <div class="confirm-detail">
+                    <dt>Guest Name</dt>
+                    <dd id="confirm-name">—</dd>
+                  </div>
+                  <div class="confirm-detail">
+                    <dt>Date</dt>
+                    <dd id="confirm-date">—</dd>
+                  </div>
+                  <div class="confirm-detail">
+                    <dt>Time</dt>
+                    <dd class="tabular" id="confirm-time">—</dd>
+                  </div>
+                  <div class="confirm-detail">
+                    <dt>Seating Area</dt>
+                    <dd id="confirm-zone">—</dd>
+                  </div>
+                  <div class="confirm-detail">
+                    <dt>Party Size</dt>
+                    <dd class="tabular" id="confirm-guests">—</dd>
+                  </div>
+                  <div class="confirm-detail">
+                    <dt>Deposit Held</dt>
+                    <dd class="tabular" id="confirm-deposit">—</dd>
+                  </div>
+                </dl>
+
+                <div class="deposit-notice">
+                  <p id="confirm-deduct-note">Your deposit will be deducted directly from your final restaurant bill. Free cancellation is available up to 48 hours before your reservation.</p>
+                </div>
+
+                <div class="confirm-actions">
+                  <a class="btn btn-primary" href="index.html">Back to Home</a>
+                  <button class="btn btn-secondary" type="button" id="book-another-btn">Book Another Table</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: Sticky Live Summary Card -->
+          <aside class="summary-card ambient-ember" aria-label="Reservation summary">
+            <h2 class="heading-5">Reservation Summary</h2>
+
+            <dl class="summary-rows">
+              <div class="summary-row">
+                <dt>Date</dt>
+                <dd id="summary-date">Loading...</dd>
+              </div>
+              <div class="summary-row">
+                <dt>Time</dt>
+                <dd class="tabular" id="summary-time">7:30 PM</dd>
+              </div>
+              <div class="summary-row">
+                <dt>Seating</dt>
+                <dd id="summary-zone">Main Dining Room</dd>
+              </div>
+              <div class="summary-row">
+                <dt>Guests</dt>
+                <dd class="tabular" id="summary-guests">2 Guests</dd>
+              </div>
+            </dl>
+
+            <div class="summary-total-box" id="summary-standard-block">
+              <p class="caption">Refundable Table Deposit</p>
+              <p class="summary-math tabular" id="summary-math">2 Guests × $20.00 = $40.00</p>
+              <p class="summary-total-amount tabular" id="summary-total">$40.00</p>
+            </div>
+
+            <div class="summary-total-box" id="summary-private-block" hidden>
+              <p class="caption">Large Party Arrangement</p>
+              <p class="summary-math">Private Dining (8–24 Guests)</p>
+              <p class="body-sm">Custom inquiry handled directly by our events desk with whole smoked boards and dedicated bar service.</p>
+            </div>
+
+            <div class="deposit-notice">
+              <p><strong>Deposit Notice:</strong> A refundable deposit of $20 per guest is required to hold your table. This full amount is deducted directly from your final bill at the restaurant. Free cancellation up to 48 hours before your reservation.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="visit-us">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a class="brand-mark" href="index.html">IRONWOOD</a>
+          <p class="footer-slogan">Slow fire. Smoked meat. Dim lights.</p>
+          <p class="body-sm">Modern white oak smokehouse and bourbon room in the historic Fort Worth Stockyards.</p>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Visit &amp; Hours</h2>
+          <p class="body-sm">214 E Exchange Ave<br>Fort Worth, TX 76164</p>
+          <dl class="footer-hours">
+            <dt>Tue–Thu</dt>
+            <dd>5:00 PM – 10:30 PM</dd>
+            <dt>Fri–Sat</dt>
+            <dd>5:00 PM – 12:00 AM</dd>
+            <dt>Sun</dt>
+            <dd>4:30 PM – 10:30 PM</dd>
+            <dt>Mon</dt>
+            <dd>Closed</dd>
+          </dl>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Contact</h2>
+          <ul class="footer-list">
+            <li><a class="tabular" href="tel:+18175550194">(817) 555-0194</a></li>
+            <li><a href="mailto:hello@ironwoodfortworth.com">hello@ironwoodfortworth.com</a></li>
+            <li><a href="events.html#private-dining">Private Dining (8–24 Guests)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Explore</h2>
+          <ul class="footer-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="reserve.html">Reserve a Table</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="careers.html">Careers</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="caption">&copy; 2026 Ironwood Smokehouse · Fort Worth, Texas</p>
+        <div class="footer-socials">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a href="https://yelp.com" target="_blank" rel="noopener noreferrer">Yelp</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="js/main.js"></script>
+  <script defer src="js/reserve.js"></script>
+</body>
+</html>
