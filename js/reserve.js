@@ -58,18 +58,29 @@
     return formatLocalIsoDate(target);
   }
 
+  var usdFormatter =
+    typeof Intl !== 'undefined' && typeof Intl.NumberFormat === 'function'
+      ? new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
+      : null;
+
+  function formatUsd(amount) {
+    return usdFormatter ? usdFormatter.format(amount) : '$' + Number(amount).toFixed(2);
+  }
+
   function calculateDeposit(guests) {
     var parsed = Math.floor(Number(guests));
     if (Number.isNaN(parsed)) parsed = MIN_GUESTS;
     var clamped = Math.max(MIN_GUESTS, Math.min(MAX_GUESTS, parsed));
     var total = clamped * DEPOSIT_PER_GUEST;
     var label = clamped === 1 ? 'Guest' : 'Guests';
+    var formattedTotal = formatUsd(total);
+    var formattedUnit = formatUsd(DEPOSIT_PER_GUEST);
     return {
       guests: clamped,
       perGuest: DEPOSIT_PER_GUEST,
       total: total,
-      formattedAmount: '$' + total.toFixed(2),
-      formattedLine: clamped + ' ' + label + ' × $20.00 = $' + total.toFixed(2),
+      formattedAmount: formattedTotal,
+      formattedLine: clamped + ' ' + label + ' × ' + formattedUnit + ' = ' + formattedTotal,
     };
   }
 
@@ -399,7 +410,7 @@
       event.preventDefault();
       var deposit = calculateDeposit(state.guests);
       confirmDepositBtn.disabled = true;
-      confirmDepositBtn.textContent = 'Confirming demo deposit...';
+      confirmDepositBtn.textContent = 'Confirming demo deposit…';
 
       window.setTimeout(function () {
         var code = generateBookingCode();
