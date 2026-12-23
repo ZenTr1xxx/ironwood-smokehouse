@@ -374,13 +374,12 @@ blockquote {
   line-height: 24px;
   font-weight: 600;
   border-radius: var(--radius-md);
-  border: 1px solid transparent;
+  border: 0;
   white-space: nowrap;
   transition:
     background-color var(--dur-fast) var(--ease-out),
-    border-color var(--dur-fast) var(--ease-out),
     color var(--dur-fast) var(--ease-out),
-    transform var(--dur-fast) var(--ease-out);
+    transform var(--dur-med) var(--ease-out);
 }
 
 .btn:active {
@@ -388,12 +387,37 @@ blockquote {
 }
 
 .btn-primary {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   background-color: var(--accent);
   color: var(--accent-ink);
+  transition:
+    transform var(--dur-med) var(--ease-out),
+    color var(--dur-med) var(--ease-out);
 }
 
-.btn-primary:hover {
-  background-color: var(--accent-hover);
+.btn-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--text-main);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 320ms var(--ease-out);
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn-primary:hover:not(:disabled)::before {
+  transform: scaleX(1);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: scale(0.98);
 }
 
 .btn-primary:disabled {
@@ -403,25 +427,21 @@ blockquote {
 }
 
 .btn-secondary {
-  background-color: var(--bg-surface);
+  background-color: var(--bg-elevated);
   color: var(--text-main);
-  border-color: var(--border);
 }
 
 .btn-secondary:hover {
-  background-color: var(--bg-elevated);
-  border-color: var(--border-strong);
+  background-color: #3A2B22;
 }
 
 .btn-ghost {
-  background-color: transparent;
+  background-color: rgba(239, 227, 210, 0.06);
   color: var(--text-main);
-  border-color: var(--border);
 }
 
 .btn-ghost:hover {
-  background-color: var(--bg-elevated);
-  border-color: var(--accent);
+  background-color: rgba(239, 227, 210, 0.12);
 }
 
 .btn-sm {
@@ -467,7 +487,6 @@ blockquote {
   height: var(--header-height);
   z-index: 200;
   background-color: var(--bg-base);
-  border-bottom: 1px solid var(--border);
 }
 
 .nav-inner {
@@ -607,7 +626,6 @@ blockquote {
   height: 100dvh;
   z-index: 220;
   background-color: var(--bg-surface);
-  border-left: 1px solid var(--border);
   box-shadow: -16px 0 48px rgba(0, 0, 0, 0.52);
   padding: 0 max(var(--space-300), env(safe-area-inset-right)) max(var(--space-400), env(safe-area-inset-bottom)) var(--space-300);
   display: flex;
@@ -1083,22 +1101,20 @@ blockquote {
   font-weight: 500;
   color: var(--text-muted);
   background-color: transparent;
-  border: 1px solid var(--border);
+  border: 0;
   border-radius: var(--radius-md);
   transition:
     background-color var(--dur-fast) var(--ease-out),
-    border-color var(--dur-fast) var(--ease-out),
     color var(--dur-fast) var(--ease-out);
 }
 
 .menu-tab:hover {
   color: var(--text-main);
-  background-color: var(--bg-elevated);
+  background-color: var(--bg-surface);
 }
 
 .menu-tab[aria-selected="true"] {
   background-color: var(--accent);
-  border-color: var(--accent);
   color: var(--accent-ink);
   font-weight: 600;
 }
@@ -1154,7 +1170,6 @@ blockquote {
 /* Bottom CTA Band */
 .cta-band {
   background-color: var(--bg-surface);
-  border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: var(--space-500);
   display: flex;
@@ -1212,18 +1227,16 @@ blockquote {
   line-height: 16px;
   font-weight: 600;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
   background-color: var(--bg-surface);
 }
 
 .reserve-step-pill.is-active .reserve-step-index {
   background-color: var(--accent);
-  border-color: var(--accent);
   color: var(--accent-ink);
 }
 
 .reserve-step-pill.is-done .reserve-step-index {
-  border-color: var(--accent);
+  background-color: var(--bg-elevated);
   color: var(--accent);
 }
 
@@ -1236,7 +1249,6 @@ blockquote {
 
 .reserve-panel {
   background-color: var(--bg-surface);
-  border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: var(--space-400);
 }
@@ -1280,19 +1292,17 @@ blockquote {
   font-weight: 500;
   color: var(--text-main);
   background-color: var(--bg-base);
-  border: 1px solid var(--border);
+  border: 0;
   border-radius: var(--radius-md);
   text-align: center;
   transition:
     background-color var(--dur-fast) var(--ease-out),
-    border-color var(--dur-fast) var(--ease-out),
     color var(--dur-fast) var(--ease-out),
     transform var(--dur-fast) var(--ease-out);
 }
 
 .slot-btn:hover {
   background-color: var(--bg-elevated);
-  border-color: var(--border-strong);
 }
 
 .slot-btn:active {
@@ -1301,7 +1311,6 @@ blockquote {
 
 .slot-btn[aria-pressed="true"] {
   background-color: var(--accent);
-  border-color: var(--accent);
   color: var(--accent-ink);
   font-weight: 600;
 }
@@ -1318,7 +1327,6 @@ blockquote {
   display: inline-flex;
   align-items: center;
   background-color: var(--bg-base);
-  border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: var(--space-50);
   gap: var(--space-100);
@@ -1334,16 +1342,16 @@ blockquote {
   line-height: 20px;
   color: var(--text-main);
   background-color: var(--bg-surface);
-  border: 1px solid var(--border);
+  border: 0;
   border-radius: var(--radius-sm);
   transition:
     background-color var(--dur-fast) var(--ease-out),
-    border-color var(--dur-fast) var(--ease-out);
+    color var(--dur-fast) var(--ease-out);
 }
 
 .stepper-btn:hover:not(:disabled) {
   background-color: var(--bg-elevated);
-  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .stepper-btn:disabled {
@@ -1372,30 +1380,28 @@ blockquote {
   font-weight: 500;
   color: var(--text-muted);
   background-color: var(--bg-base);
-  border: 1px solid var(--border);
+  border: 0;
   border-radius: var(--radius-md);
   transition:
     background-color var(--dur-fast) var(--ease-out),
-    border-color var(--dur-fast) var(--ease-out),
     color var(--dur-fast) var(--ease-out);
 }
 
 .private-toggle:hover {
   color: var(--text-main);
-  border-color: var(--border-strong);
+  background-color: var(--bg-elevated);
 }
 
 .private-toggle[aria-pressed="true"] {
   background-color: var(--bg-elevated);
-  border-color: var(--accent);
   color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
 }
 
 .private-callout {
   margin-top: var(--space-200);
   padding: var(--space-300);
   background-color: var(--bg-elevated);
-  border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
   display: flex;
   flex-direction: column;
@@ -1427,23 +1433,22 @@ blockquote {
   gap: var(--space-50);
   padding: var(--space-200);
   background-color: var(--bg-base);
-  border: 1px solid var(--border);
+  border: 0;
   border-radius: var(--radius-md);
   cursor: pointer;
   text-align: left;
   transition:
     background-color var(--dur-fast) var(--ease-out),
-    border-color var(--dur-fast) var(--ease-out);
+    box-shadow var(--dur-fast) var(--ease-out);
 }
 
 .zone-card:hover {
   background-color: var(--bg-elevated);
-  border-color: var(--border-strong);
 }
 
 .zone-card.is-selected {
   background-color: var(--bg-elevated);
-  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
 }
 
 .zone-card-title {
@@ -1462,7 +1467,6 @@ blockquote {
   position: sticky;
   top: calc(var(--header-height) + var(--space-300));
   background-color: var(--bg-surface);
-  border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: var(--space-400);
   display: flex;
@@ -1521,7 +1525,6 @@ blockquote {
 .deposit-notice {
   padding: var(--space-200);
   background-color: var(--bg-base);
-  border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
   font-size: 14px;
   line-height: 20px;
@@ -1542,8 +1545,7 @@ blockquote {
   gap: var(--space-100);
   padding: var(--space-100) var(--space-200);
   margin-bottom: var(--space-300);
-  background-color: rgba(200, 130, 66, 0.12);
-  border: 1px solid rgba(200, 130, 66, 0.45);
+  background-color: rgba(200, 130, 66, 0.14);
   border-radius: var(--radius-md);
   font-size: 14px;
   line-height: 20px;
@@ -1575,7 +1577,6 @@ blockquote {
   padding: var(--space-50) var(--space-100);
   border-radius: var(--radius-sm);
   background-color: var(--status-success-bg);
-  border: 1px solid rgba(115, 154, 116, 0.45);
   font-size: 14px;
   line-height: 20px;
   font-weight: 600;
@@ -1585,7 +1586,6 @@ blockquote {
 .confirm-code-box {
   padding: var(--space-300);
   background-color: var(--bg-base);
-  border: 1px solid var(--border);
   border-radius: var(--radius-md);
   display: flex;
   align-items: center;
@@ -1673,14 +1673,14 @@ blockquote {
   min-height: 44px;
   padding: var(--space-100) var(--space-200);
   background-color: var(--bg-base);
-  border: 1px solid var(--border);
+  border: 0;
   border-radius: var(--radius-md);
   font-size: 16px;
   line-height: 24px;
   color: var(--text-main);
   transition:
-    border-color var(--dur-fast) var(--ease-out),
-    background-color var(--dur-fast) var(--ease-out);
+    background-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
 }
 
 .input::placeholder,
@@ -1691,16 +1691,15 @@ blockquote {
 .input:hover,
 .select:hover,
 .textarea:hover {
-  border-color: var(--border-strong);
+  background-color: #1D1510;
 }
 
 .input:focus-visible,
 .select:focus-visible,
 .textarea:focus-visible {
   outline: none;
-  border-color: var(--accent);
   background-color: var(--bg-elevated);
-  box-shadow: 0 0 0 2px rgba(200, 130, 66, 0.35);
+  box-shadow: 0 0 0 2px var(--accent);
 }
 
 .select option {
@@ -1717,7 +1716,7 @@ blockquote {
 .input.is-invalid,
 .select.is-invalid,
 .textarea.is-invalid {
-  border-color: var(--status-error);
+  box-shadow: inset 0 0 0 1.5px var(--status-error);
 }
 
 .textarea {
@@ -1750,13 +1749,11 @@ blockquote {
 
 .form-status.is-success {
   background-color: var(--status-success-bg);
-  border: 1px solid rgba(115, 154, 116, 0.45);
   color: var(--text-main);
 }
 
 .form-status.is-error {
   background-color: var(--status-error-bg);
-  border: 1px solid rgba(224, 118, 98, 0.45);
   color: var(--text-main);
 }
 
@@ -1942,7 +1939,6 @@ blockquote {
 
 .form-card {
   background-color: var(--bg-surface);
-  border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: var(--space-400);
 }
@@ -1976,19 +1972,11 @@ blockquote {
 .accordion-list {
   display: flex;
   flex-direction: column;
-  gap: var(--space-200);
+  border-top: 1px solid var(--border);
 }
 
 .accordion-item {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  transition: border-color var(--dur-fast) var(--ease-out);
-}
-
-.accordion-item.is-open {
-  border-color: var(--border-strong);
+  border-bottom: 1px solid var(--border);
 }
 
 .accordion-trigger {
@@ -1997,13 +1985,13 @@ blockquote {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-300);
-  padding: var(--space-300);
+  padding-block: var(--space-300);
   text-align: left;
-  transition: background-color var(--dur-fast) var(--ease-out);
+  transition: color var(--dur-fast) var(--ease-out);
 }
 
-.accordion-trigger:hover {
-  background-color: var(--bg-elevated);
+.accordion-trigger:hover .title-1 {
+  color: var(--accent);
 }
 
 .accordion-meta {
@@ -2035,19 +2023,15 @@ blockquote {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
   color: var(--text-muted);
-  transition:
-    color var(--dur-fast) var(--ease-out),
-    border-color var(--dur-fast) var(--ease-out);
+  transition: color var(--dur-fast) var(--ease-out);
 }
 
 .accordion-icon::before,
 .accordion-icon::after {
   content: "";
   position: absolute;
-  width: 12px;
+  width: 14px;
   height: 1.5px;
   background-color: currentColor;
   border-radius: 1px;
@@ -2060,7 +2044,6 @@ blockquote {
 
 .accordion-trigger[aria-expanded="true"] .accordion-icon {
   color: var(--accent);
-  border-color: var(--accent);
 }
 
 .accordion-trigger[aria-expanded="true"] .accordion-icon::before {
@@ -2072,8 +2055,7 @@ blockquote {
 }
 
 .accordion-body {
-  padding: 0 var(--space-300) var(--space-300);
-  border-top: 1px solid var(--border);
+  padding-bottom: var(--space-300);
 }
 
 .accordion-body[hidden] {
@@ -2081,7 +2063,7 @@ blockquote {
 }
 
 .accordion-body-inner {
-  padding-top: var(--space-300);
+  padding-top: var(--space-75);
   display: flex;
   flex-direction: column;
   gap: var(--space-300);
