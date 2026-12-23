@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#17110D">
-  <title>Reserve a Table · Ironwood Smokehouse</title>
-  <meta name="description" content="Reserve your table at Ironwood Smokehouse in Fort Worth Stockyards. $20 per guest deposit deducted directly from your final bill, with 48 hour free cancellation.">
-  <meta property="og:title" content="Reserve a Table · Ironwood Smokehouse">
+  <title>Reserve a Table | Ironwood Smokehouse</title>
+  <meta name="description" content="Reserve a table at Ironwood Smokehouse in the Fort Worth Stockyards. $20 per guest deposit deducted from your bill, free cancellation up to 48 hours ahead.">
+  <meta property="og:title" content="Reserve a Table | Ironwood Smokehouse">
   <meta property="og:description" content="Choose your date, seating area, and party size. $20 per guest deposit deducted directly from your restaurant bill.">
   <meta property="og:image" content="images/atmosphere-dining.jpg">
   <meta property="og:type" content="website">
@@ -66,17 +66,17 @@
     <div class="mobile-drawer-footer">
       <a class="btn btn-primary btn-block" href="reserve.html" aria-current="page">Reserve a Table</a>
       <div class="mobile-drawer-meta">
-        <p class="body-sm">214 E Exchange Ave, Fort Worth, TX · Tue–Sun</p>
+        <p class="body-sm">214 E Exchange Ave, Fort Worth, TX (Tue–Sun)</p>
         <a class="mobile-drawer-phone tabular" href="tel:+18175550194">(817) 555-0194</a>
       </div>
     </div>
   </div>
 
   <main id="main-content">
-    <section class="page-header ambient-ember">
+    <section class="page-header">
       <div class="container">
         <h1 class="heading-1">Reserve a Table</h1>
-        <p class="body-lead">Open Tuesday through Sunday in the Fort Worth Stockyards. Choose your seating area below and hold your table with a $20 per guest deposit deducted in full from your final bill.</p>
+        <p class="body-lead">Open Tuesday through Sunday in the Fort Worth Stockyards. Hold your table with a $20 per guest deposit deducted from your final bill.</p>
       </div>
     </section>
 
@@ -158,7 +158,7 @@
                     </button>
                     <button class="zone-card" type="button" data-zone="Booth Seating" aria-pressed="false">
                       <span class="zone-card-title">Booth Seating</span>
-                      <span class="body-sm">Dim leather booths for unhurried conversation</span>
+                      <span class="body-sm">Leather booths along the back wall</span>
                     </button>
                   </div>
                 </div>
@@ -168,13 +168,13 @@
                   <div class="form-grid">
                     <div class="field field-full">
                       <label for="res-name">Full Name</label>
-                      <input class="input" type="text" id="res-name" name="name" autocomplete="name" aria-describedby="err-res-name" placeholder="Jordan Caldwell" required>
+                      <input class="input" type="text" id="res-name" name="name" autocomplete="name" aria-describedby="err-res-name" required>
                       <p class="field-error" id="err-res-name" data-error-for="res-name" role="alert"></p>
                     </div>
 
                     <div class="field">
                       <label for="res-email">Email Address</label>
-                      <input class="input" type="email" id="res-email" name="email" autocomplete="email" spellcheck="false" aria-describedby="err-res-email" placeholder="jordan@example.com" required>
+                      <input class="input" type="email" id="res-email" name="email" autocomplete="email" spellcheck="false" aria-describedby="err-res-email" placeholder="sam@example.com" required>
                       <p class="field-error" id="err-res-email" data-error-for="res-email" role="alert"></p>
                     </div>
 
@@ -186,7 +186,7 @@
 
                     <div class="field field-full">
                       <label for="res-requests">Special Requests <span class="field-optional">(optional)</span></label>
-                      <textarea class="textarea" id="res-requests" name="requests" placeholder="Anniversary table, allergies, or preferred bourbon flight"></textarea>
+                      <textarea class="textarea" id="res-requests" name="requests" placeholder="Allergies, seating preference, or occasion…"></textarea>
                     </div>
                   </div>
                 </div>
@@ -201,18 +201,17 @@
             <div class="reserve-panel" id="reserve-panel-2" hidden>
               <div class="demo-banner" role="status">
                 <span>DEMO MODE — No real payment is charged</span>
-                <span class="caption">Portfolio preview</span>
               </div>
 
               <form id="reserve-step-2-form" novalidate>
                 <div class="reserve-block">
                   <h2 class="reserve-block-title" id="step-heading-2" tabindex="-1">Demo Deposit Authorization</h2>
-                  <p class="body-sm reserve-helper-note">Test card pre-filled for demo. No real payment details accepted.</p>
+                  <p class="body-sm reserve-helper-note">Pre-filled test card.</p>
 
                   <div class="form-grid">
                     <div class="field field-full">
                       <label for="demo-cardholder">Cardholder Name</label>
-                      <input class="input" type="text" id="demo-cardholder" value="Jordan Caldwell" readonly>
+                      <input class="input" type="text" id="demo-cardholder" value="Sam Bennett" readonly>
                     </div>
 
                     <div class="field field-full">
@@ -227,7 +226,7 @@
 
                     <div class="field">
                       <label for="demo-card-cvc">CVC / ZIP</label>
-                      <input class="input tabular" type="text" id="demo-card-cvc" value="424 · 76164" readonly>
+                      <input class="input tabular" type="text" id="demo-card-cvc" value="424 / 76164" readonly>
                     </div>
                   </div>
                 </div>
@@ -245,7 +244,7 @@
                 <span class="confirm-badge">Reservation Confirmed</span>
                 <div>
                   <h2 class="heading-3" id="step-heading-3" tabindex="-1">Your table is reserved</h2>
-                  <p class="body-text confirm-intro-copy">We look forward to hosting you in the Stockyards. Keep your confirmation code handy when you check in with the host.</p>
+                  <p class="body-text confirm-intro-copy">Give this code to the host when you arrive.</p>
                 </div>
 
                 <div class="confirm-code-box">
@@ -253,7 +252,7 @@
                     <p class="caption">Confirmation Code</p>
                     <p class="confirm-code tabular" id="confirm-code">#IW-4821</p>
                   </div>
-                  <p class="body-sm">Demo booking · No real charge</p>
+                  <p class="body-sm">Demo booking, no real charge</p>
                 </div>
 
                 <dl class="confirm-details">
@@ -296,7 +295,7 @@
           </div>
 
           <!-- RIGHT COLUMN: Sticky Live Summary Card -->
-          <aside class="summary-card ambient-ember" aria-label="Reservation summary">
+          <aside class="summary-card" aria-label="Reservation summary">
             <h2 class="heading-5">Reservation Summary</h2>
 
             <dl class="summary-rows">
@@ -386,7 +385,7 @@
       </div>
 
       <div class="footer-bottom">
-        <p class="caption">&copy; 2026 Ironwood Smokehouse · Fort Worth, Texas</p>
+        <p class="caption">&copy; 2026 Ironwood Smokehouse, Fort Worth, Texas</p>
         <div class="footer-socials">
           <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
           <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a>

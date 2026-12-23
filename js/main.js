@@ -1,4 +1,4 @@
-/* Ironwood Smokehouse — Shared Navigation, Scroll Reveal & Inquiry Forms */
+/* Ironwood Smokehouse: Shared Navigation & Inquiry Forms */
 
 (function (global) {
   'use strict';
@@ -119,81 +119,6 @@
         });
       });
     });
-  }
-
-  function initTaglineReveal() {
-    var container = document.querySelector('.tagline-reveal');
-    if (!container) return;
-
-    var rawText = (container.textContent || '').trim();
-    if (!rawText) return;
-
-    var words = rawText.split(/\s+/);
-    container.textContent = '';
-
-    var wordSpans = words.map(function (word, idx) {
-      var span = document.createElement('span');
-      span.className = 'tagline-word';
-      span.textContent = word;
-      container.appendChild(span);
-      if (idx < words.length - 1) {
-        container.appendChild(document.createTextNode(' '));
-      }
-      return span;
-    });
-
-    if (prefersReducedMotion()) {
-      wordSpans.forEach(function (span) {
-        span.classList.add('is-lit');
-      });
-      return;
-    }
-
-    var active = false;
-    var rafPending = false;
-
-    function updateWords() {
-      rafPending = false;
-      var rect = container.getBoundingClientRect();
-      var vh = window.innerHeight || 800;
-      var start = vh * 0.88;
-      var end = vh * 0.32;
-      var progress = (start - rect.top) / (start - end);
-      progress = Math.max(0, Math.min(1, progress));
-
-      var litCount = Math.ceil(progress * wordSpans.length);
-      wordSpans.forEach(function (span, i) {
-        span.classList.toggle('is-lit', i < litCount);
-      });
-    }
-
-    function scheduleUpdate() {
-      if (!active || rafPending) return;
-      rafPending = true;
-      window.requestAnimationFrame(updateWords);
-    }
-
-    if ('IntersectionObserver' in window) {
-      var observer = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            active = entry.isIntersecting;
-            if (active) {
-              updateWords();
-            }
-          });
-        },
-        { rootMargin: '80px 0px 80px 0px' }
-      );
-      observer.observe(container);
-      window.addEventListener('scroll', scheduleUpdate, { passive: true });
-      window.addEventListener('resize', scheduleUpdate, { passive: true });
-      updateWords();
-    } else {
-      wordSpans.forEach(function (span) {
-        span.classList.add('is-lit');
-      });
-    }
   }
 
   function setFieldError(input, errorEl, message) {
@@ -341,7 +266,6 @@
     document.addEventListener('DOMContentLoaded', function () {
       initNavigation();
       initSmoothScroll();
-      initTaglineReveal();
       initEventInquiryForm();
     });
   }
